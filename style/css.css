@@ -1,0 +1,129 @@
+:root {
+            --bg: #0b0c10;
+            --card-bg: #1a1c23;
+            --accent: #ffffff;
+            --border: #2d2f39;
+            --text-main: #ffffff;
+            --text-dim: #71717a;
+            --anim-speed: 0.6s;
+            --anim-curve: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            align-items: center;
+        }
+
+        header { padding: 60px 20px 40px; text-align: center; }
+        h1 { text-transform: uppercase; letter-spacing: 4px; font-weight: 300; color: var(--text-dim); font-size: 1.6rem; margin: 0; }
+
+        main { flex: 1; width: 100%; display: flex; justify-content: center; padding: 0 20px 80px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .badge-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 25px;
+            position: relative;
+            cursor: pointer;
+            transition: border-color 0.3s ease, transform 0.3s ease;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 420px; /* Немного увеличил, чтобы фото влезло */
+        }
+
+        .badge-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+        .lanyard-hole {
+            width: 45px; height: 7px; background: var(--bg);
+            margin: -10px auto 20px; border-radius: 10px; border: 1px solid var(--border);
+        }
+
+        .category { font-size: 0.65rem; text-transform: uppercase; color: var(--accent); letter-spacing: 1.5px; font-weight: 800; margin-bottom: 5px; }
+        .name { font-size: 1.6rem; margin: 0; font-weight: 600; line-height: 1.2; }
+        .description { color: var(--text-dim); font-size: 0.85rem; margin: 10px 0 20px; line-height: 1.4; }
+
+        /* ИСПРАВЛЕННЫЙ БЛОК ФОТО */
+        .photo-box {
+            width: 100%;
+            height: 180px;
+            background: #252833;
+            border-radius: 16px;
+            margin-top: auto;
+            margin-bottom: 10px;
+            overflow: hidden; /* Важно: чтобы картинка не вылезала за углы */
+            transition: all var(--anim-speed) var(--anim-curve);
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* КЛЮЧЕВОЕ: фото заполняет блок без искажений */
+            display: block;
+        }
+
+        .badge-card.active .photo-box {
+            opacity: 0;
+            transform: scale(0.9);
+            height: 0;
+            margin: 0;
+        }
+
+        .info-list {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            transition: all var(--anim-speed) var(--anim-curve);
+        }
+
+        .badge-card.active .info-list {
+            max-height: 600px;
+            opacity: 1;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex; gap: 12px; align-items: flex-start;
+            transform: translateY(10px);
+            transition: transform 0.4s var(--anim-curve);
+        }
+
+        .badge-card.active .info-item { transform: translateY(0); }
+        .info-item .text b { display: block; color: var(--accent); font-size: 0.7rem; text-transform: uppercase; margin-bottom: 2px; }
+        .info-item .text p { margin: 0; font-size: 0.85rem; color: #d1d5db; line-height: 1.4; }
+
+        .links { margin-top: 5px; }
+        .links a { color: #fff; font-size: 0.8rem; margin-right: 12px; text-decoration: underline; }
+
+        .card-footer {
+            margin-top: auto; padding-top: 20px;
+            display: flex; justify-content: space-between;
+            font-size: 0.7rem; color: var(--text-dim);
+            border-top: 1px solid var(--border);
+        }
+
+        footer {
+            width: 100%; background-color: var(--card-bg);
+            border-top: 1px solid var(--border);
+            padding: 40px 20px; color: var(--text-dim);
+            font-size: 0.85rem; text-align: center;
+        }
